@@ -1,46 +1,57 @@
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
 const requestSchema = new mongoose.Schema(
   {
     customerName: {
       type: String,
-      required: [true, 'Customer name is required'],
-      trim: true
+      required: true,
+      trim: true,
+      minlength: 2
     },
     phone: {
       type: String,
-      required: [true, 'Phone number is required'],
+      required: true,
       trim: true
     },
     city: {
       type: String,
-      required: [true, 'City is required'],
+      required: true,
       trim: true
     },
     address: {
       type: String,
-      required: [true, 'Address is required'],
+      required: true,
       trim: true
     },
     serviceType: {
       type: String,
-      required: [true, 'Service type is required'],
-      enum: ['plumbing', 'electricity', 'air_conditioning', 'painting', 'carpentry', 'other']
+      required: true,
+      enum: [
+        'plumbing',
+        'electricity',
+        'electric',
+        'air_conditioning',
+        'cleaning',
+        'maintenance',
+        'painting',
+        'carpentry',
+        'other'
+      ]
     },
     description: {
       type: String,
-      required: [true, 'Description is required'],
+      required: true,
       trim: true,
       minlength: 5
     },
     priority: {
       type: String,
-      enum: ['low', 'medium', 'high', 'urgent'],
+      enum: ['low', 'medium', 'normal', 'high', 'urgent'],
       default: 'medium'
     },
     status: {
       type: String,
-      enum: ['open', 'in_progress', 'completed', 'cancelled'],
+      enum: ['open', 'pending', 'in_progress', 'completed', 'cancelled'],
       default: 'open'
     },
     imageUrl: {
@@ -53,8 +64,7 @@ const requestSchema = new mongoose.Schema(
     },
     estimatedPrice: {
       type: Number,
-      default: 0,
-      min: 0
+      default: 0
     },
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
@@ -62,7 +72,9 @@ const requestSchema = new mongoose.Schema(
       default: null
     }
   },
-  { timestamps: true }
+  {
+    timestamps: true
+  }
 );
 
 module.exports = mongoose.model('Request', requestSchema);
